@@ -1,0 +1,9 @@
+# IDE
+.idea/
+.vscode/
+
+# NodeJS
+squelette/node_modules
+
+# Autres fichiers
+.env
