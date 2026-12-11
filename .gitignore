@@ -6,5 +6,5 @@
 squelette/node_modules
 
 # Autres fichiers
-.env
+squelette/.env
 *.iml
