@@ -1,11 +1,27 @@
+DROP TABLE IF EXISTS AuthSessions;
+DROP TABLE IF EXISTS PasswordResetCodes;
 DROP TABLE IF EXISTS Clients;
 
 CREATE TABLE IF NOT EXISTS Clients(
     id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    login TEXT NOT NULL,
     password TEXT NOT NULL,
     nom TEXT NOT NULL,
     prenom TEXT NOT NULL,
     email TEXT NOT NULL,
     date_ajout TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE UNIQUE INDEX clients_email_unique ON Clients (LOWER(email));
+
+CREATE TABLE AuthSessions(
+    id UUID PRIMARY KEY,
+    client_id INTEGER NOT NULL REFERENCES Clients(id) ON DELETE CASCADE,
+    expires_at TIMESTAMPTZ NOT NULL,
+    date_creation TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE TABLE PasswordResetCodes(
+    client_id INTEGER PRIMARY KEY REFERENCES Clients(id) ON DELETE CASCADE,
+    code CHAR(6) NOT NULL,
+    expires_at TIMESTAMPTZ NOT NULL
 );
