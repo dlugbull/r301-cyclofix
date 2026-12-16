@@ -1,7 +1,3 @@
-DROP TABLE IF EXISTS AuthSessions;
-DROP TABLE IF EXISTS PasswordResetCodes;
-DROP TABLE IF EXISTS Clients;
-
 CREATE TABLE IF NOT EXISTS Clients(
     id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     password TEXT NOT NULL,
@@ -11,17 +7,20 @@ CREATE TABLE IF NOT EXISTS Clients(
     date_ajout TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
-CREATE UNIQUE INDEX clients_email_unique ON Clients (LOWER(email));
+CREATE UNIQUE INDEX IF NOT EXISTS clients_email_unique ON Clients (LOWER(email));
 
-CREATE TABLE AuthSessions(
+CREATE TABLE IF NOT EXISTS AuthSessions(
     id UUID PRIMARY KEY,
     client_id INTEGER NOT NULL REFERENCES Clients(id) ON DELETE CASCADE,
     expires_at TIMESTAMPTZ NOT NULL,
     date_creation TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
-CREATE TABLE PasswordResetCodes(
+CREATE TABLE IF NOT EXISTS PasswordResetCodes(
     client_id INTEGER PRIMARY KEY REFERENCES Clients(id) ON DELETE CASCADE,
-    code CHAR(6) NOT NULL,
+    code VARCHAR(6) NOT NULL CHECK (code ~ '^[0-9]{6}$'),
     expires_at TIMESTAMPTZ NOT NULL
 );
+
+ALTER TABLE PasswordResetCodes
+    ALTER COLUMN code TYPE VARCHAR(6) USING rtrim(code)::VARCHAR(6);

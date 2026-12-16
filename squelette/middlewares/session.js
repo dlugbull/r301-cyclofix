@@ -11,7 +11,7 @@ async function verifierSession(req, res, next) {
     try {
         const claims = jwt.verify(token, process.env.JWT_SECRET, {algorithms: ['HS256']});
         if (!Number.isInteger(claims.userId) || typeof claims.jti !== 'string') {
-            throw new Error('Invalid session claims');
+            return next(new ErreurHttp(401, 'NON_AUTHENTIFIE', 'Une session valide est requise.'));
         }
         const {rows} = await pool.query(
             `SELECT id FROM AuthSessions

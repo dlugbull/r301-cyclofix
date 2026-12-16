@@ -6,7 +6,7 @@ function journal(req, res, next) {
   const debut = performance.now();
   res.on('finish', () => {
     const duree = (performance.now() - debut).toFixed(1);
-    console.log(`${req.method} ${req.originalUrl} -> ${res.statusCode} (${duree} ms)`);
+    console.log(`${req.method} ${req.path} -> ${res.statusCode} (${duree} ms)`);
   });
   next(); // sans next(), la requete s'arrete ici
 }

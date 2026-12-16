@@ -1,26 +1,53 @@
 const authService = require('../services/auth.service');
 const ErreurHttp = require('../utils/erreur-http')
 
-// POST /api/auth/create
-function creerCompte(req, res, next) {
-    const {password, nom, prenom, email} = req.body || {};
-    if (!password || !nom || !prenom || typeof email !== 'string' || !email.trim()){
+function validerNouveauMotDePasse(nouveauMotDePasse, confirmationMotDePasse) {
+    if (typeof nouveauMotDePasse !== 'string' || typeof confirmationMotDePasse !== 'string' ||
+        !nouveauMotDePasse || !confirmationMotDePasse) {
         throw new ErreurHttp(400, 'CHAMP_MANQUANT', 'Tous les champs sont requis');
     }
-    if (password.length<10 || !/\d/.test(password)) throw new ErreurHttp(400, "PASSWORD_INVALIDE", "Le mot de passe est invalide");
+    if (nouveauMotDePasse.length < 10 || !/\d/.test(nouveauMotDePasse)) {
+        throw new ErreurHttp(400, 'PASSWORD_INVALIDE', 'Le mot de passe doit contenir au moins 10 caractères et un chiffre.');
+    }
+    if (nouveauMotDePasse !== confirmationMotDePasse) {
+        throw new ErreurHttp(400, 'PASSWORD_DIFFERENT', 'Les mots de passe ne correspondent pas.');
+    }
+}
 
-    authService.creerCompte(password, nom, prenom, email.trim().toLowerCase())
+// POST /api/auth/create
+function creerCompte(req, res, next) {
+    const {password, confirmPassword, nom, prenom, email} = req.body || {};
+    if (typeof password !== 'string' || !password ||
+        typeof confirmPassword !== 'string' || !confirmPassword ||
+        typeof nom !== 'string' || !nom.trim() ||
+        typeof prenom !== 'string' || !prenom.trim() ||
+        typeof email !== 'string' || !email.trim()){
+        throw new ErreurHttp(400, 'CHAMP_MANQUANT', 'Tous les champs sont requis');
+    }
+    validerNouveauMotDePasse(password, confirmPassword);
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+        throw new ErreurHttp(400, 'EMAIL_INVALIDE', 'L’adresse email est invalide.');
+    }
+
+    authService.creerCompte(password, nom.trim(), prenom.trim(), email.trim().toLowerCase())
         .then((log) => res.status(201).json(log))
         .catch(next);
 }
 
 function connecter (req, res, next){
     const {email, password} = req.body || {};
-    if (typeof email !== 'string' || !email.trim() || !password) {
+    if (typeof email !== 'string' || !email.trim() || typeof password !== 'string' || !password) {
         throw new ErreurHttp(400, 'CHAMP_MANQUANT', 'Tous les champs sont requis');
     }
     authService.connecter(email.trim().toLowerCase(), password)
         .then((log) => res.status(200).json(log))
+        .catch(next);
+}
+
+// GET /api/auth/me
+function obtenirProfil(req, res, next) {
+    authService.obtenirProfil(req.auth.userId)
+        .then((profil) => res.status(200).json(profil))
         .catch(next);
 }
 
@@ -36,16 +63,11 @@ function deconnecter(req, res, next){
 function modifierPassword(req, res, next){
     const {currentPassword, newPassword, confirmPassword} = req.body || {};
     const id = Number(req.params.id);
-    if (![currentPassword, newPassword, confirmPassword].every(value => typeof value === 'string' && value)) {
+    if (typeof currentPassword !== 'string' || !currentPassword) {
         throw new ErreurHttp(400, 'CHAMP_MANQUANT', 'Tous les champs sont requis');
     }
     if (!Number.isInteger(id) || id <= 0) throw new ErreurHttp(400, 'ID_INVALIDE', 'Identifiant client invalide.');
-    if (newPassword.length < 10 || !/\d/.test(newPassword)) {
-        throw new ErreurHttp(400, 'PASSWORD_INVALIDE', 'Le mot de passe doit contenir au moins 10 caractères et un chiffre.');
-    }
-    if (newPassword !== confirmPassword) {
-        throw new ErreurHttp(400, 'PASSWORD_DIFFERENT', 'Les mots de passe ne correspondent pas.');
-    }
+    validerNouveauMotDePasse(newPassword, confirmPassword);
     if (req.auth.userId !== id) {
         throw new ErreurHttp(403, 'ACCES_INTERDIT', 'Vous ne pouvez modifier que votre propre mot de passe.');
     }
@@ -69,4 +91,38 @@ function motDePasseOublie(req, res, next){
         .catch(next);
 }
 
-module.exports = {creerCompte, connecter, deconnecter, modifierPassword, motDePasseOublie}
+// POST /api/auth/forgotPassword/code
+function obtenirCodeReinitialisation(req, res, next) {
+    const {email} = req.body || {};
+    if (typeof email !== 'string' || !email.trim()) {
+        throw new ErreurHttp(400, 'CHAMP_MANQUANT', 'L’adresse email est requise.');
+    }
+
+    authService.obtenirCodeReinitialisation(email.trim().toLowerCase())
+        .then((code) => res.status(200).json(code))
+        .catch(next);
+}
+
+// POST /api/auth/resetPassword
+function reinitialiserMotDePasse(req, res, next) {
+    const {email, code, newPassword, confirmPassword} = req.body || {};
+    if (typeof email !== 'string' || !email.trim() || typeof code !== 'string' || !code) {
+        throw new ErreurHttp(400, 'CHAMP_MANQUANT', 'Une adresse email et un code sont requis.');
+    }
+    validerNouveauMotDePasse(newPassword, confirmPassword);
+
+    authService.reinitialiserMotDePasse(email.trim().toLowerCase(), code, newPassword)
+        .then(() => res.status(200).json({message: 'Mot de passe changé, connectez-vous.'}))
+        .catch(next);
+}
+
+module.exports = {
+    creerCompte,
+    connecter,
+    obtenirProfil,
+    deconnecter,
+    modifierPassword,
+    motDePasseOublie,
+    obtenirCodeReinitialisation,
+    reinitialiserMotDePasse
+}
