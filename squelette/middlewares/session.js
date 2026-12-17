@@ -3,8 +3,19 @@ const pool = require('../db/pool');
 const ErreurHttp = require('../utils/erreur-http');
 
 async function verifierSession(req, res, next) {
-    const [type, token, ...extra] = (req.get('Authorization') || '').split(' ');
-    if (type !== 'Bearer' || !token || extra.length) {
+    const [type, bearerToken, ...extra] = (req.get('Authorization') || '').split(' ');
+    let cookieToken;
+    for (const cookie of (req.get('Cookie') || '').split(';')) {
+        const [name, ...value] = cookie.trim().split('=');
+        if (name === 'cyclofix_session') {
+            cookieToken = value.join('=');
+            break;
+        }
+    }
+    const token = type === 'Bearer' && bearerToken && extra.length === 0
+        ? bearerToken
+        : cookieToken;
+    if (!token) {
         return next(new ErreurHttp(401, 'NON_AUTHENTIFIE', 'Une session valide est requise.'));
     }
 

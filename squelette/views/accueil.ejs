@@ -1,0 +1,43 @@
+<%- include('partials/entete', {title}) %>
+<section class="hero">
+    <div class="hero-copy">
+        <p class="eyebrow">Votre atelier vélo à Belfort</p>
+        <h1>Votre vélo mérite<br>un <span>espace à lui.</span></h1>
+        <p class="lead">Retrouvez les informations de votre compte Cyclo'Fix et gérez vos accès en toute simplicité.</p>
+        <div class="actions">
+            <a class="button button-primary" href="/inscription" data-anonyme>Créer mon compte <span aria-hidden="true">→</span></a>
+            <a class="button button-secondary" href="/connexion" data-anonyme>J’ai déjà un compte</a>
+            <a class="button button-primary" href="/compte" data-connecte hidden>Accéder à mon compte <span aria-hidden="true">→</span></a>
+        </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+        <div class="sun"></div>
+        <div class="wheel wheel-one"></div>
+        <div class="wheel wheel-two"></div>
+        <svg class="bike" viewBox="0 0 520 300" fill="none">
+            <circle cx="130" cy="205" r="73"></circle>
+            <circle cx="390" cy="205" r="73"></circle>
+            <path d="M130 205 208 95l84 110H130l55-78h74m-51-32h42m42 32 39-41m-55 0h32"></path>
+            <path d="m193 91-25-3m150 0 25-2"></path>
+        </svg>
+        <span class="art-label">Prêt pour la route</span>
+    </div>
+</section>
+<section class="feature-row" aria-label="À propos de votre compte">
+    <article class="feature-card">
+        <span class="feature-number">01</span>
+        <h2>Un accès simple</h2>
+        <p>Votre email suffit pour retrouver votre espace client.</p>
+    </article>
+    <article class="feature-card">
+        <span class="feature-number">02</span>
+        <h2>Vos informations</h2>
+        <p>Consultez les informations associées à votre compte.</p>
+    </article>
+    <article class="feature-card">
+        <span class="feature-number">03</span>
+        <h2>À vous de garder le contrôle</h2>
+        <p>Changez votre mot de passe ou déconnectez-vous quand vous le souhaitez.</p>
+    </article>
+</section>
+<%- include('partials/pied') %>

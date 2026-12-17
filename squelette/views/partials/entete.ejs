@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7f2">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+    <a class="brand" href="/" aria-label="Cyclo'Fix, accueil">
+        <span class="brand-mark" aria-hidden="true">C</span>
+        <span>Cyclo<span class="brand-accent">'</span>Fix</span>
+    </a>
+    <nav class="site-nav" aria-label="Navigation principale">
+        <a href="/" class="nav-link">Accueil</a>
+        <a href="/connexion" class="nav-link" data-anonyme>Se connecter</a>
+        <a href="/inscription" class="nav-link nav-cta" data-anonyme>Créer un compte</a>
+        <a href="/compte" class="nav-link" data-connecte hidden>Mon compte</a>
+        <button class="nav-link nav-button" type="button" data-connecte data-deconnexion hidden>Se déconnecter</button>
+    </nav>
+</header>
+<main class="page-shell">

@@ -6,9 +6,12 @@ const swaggerUi = require('swagger-ui-express');
 const journal = require('./middlewares/journal');
 const { routeInconnue, gestionnaireErreurs } = require('./middlewares/erreurs');
 const routesAuth = require('./routes/auth.routes');
+const routesPages = require('./routes/pages.routes');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+app.set('view engine', 'ejs');
+app.set('views', path.join(__dirname, 'views'));
 if (!process.env.JWT_SECRET) {
     throw new Error('JWT_SECRET doit être configuré.');
 }
@@ -43,11 +46,13 @@ app.use(journal);
 app.use(cors({ origin: 'http://localhost:5173' }));
 app.use(express.json());
 app.use(express.urlencoded({extended: false}));
+app.use(express.static(path.join(__dirname, 'public')));
 
 app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec, {
     swaggerOptions: {tryItOutEnabled: true}
 }));
 app.use('/api/auth', routesAuth);
+app.use('/', routesPages);
 
 app.use(routeInconnue);
 app.use(gestionnaireErreurs);

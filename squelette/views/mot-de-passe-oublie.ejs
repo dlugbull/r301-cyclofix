@@ -1,0 +1,20 @@
+<%- include('partials/entete', {title}) %>
+<section class="form-layout form-layout-narrow">
+    <div class="form-aside">
+        <p class="eyebrow">Récupération du compte</p>
+        <h1>On va vous aider.</h1>
+        <p>Demandez un code avec l’adresse email de votre compte, puis appelez l’atelier pour l’obtenir.</p>
+        <div class="aside-note"><span aria-hidden="true">✳</span> Le code est valable 15 minutes et ne peut servir qu’une fois.</div>
+    </div>
+    <div class="form-card">
+        <h2>Mot de passe oublié</h2>
+        <form data-form="mot-de-passe-oublie">
+            <label>Adresse email<input name="email" type="email" autocomplete="email" required></label>
+            <p class="form-message" role="alert" aria-live="polite"></p>
+            <button class="button button-primary button-full" type="submit">Demander un code</button>
+        </form>
+        <p class="form-footnote">Vous avez déjà un code ? <a href="/reinitialiser-mot-de-passe">Saisir le code et mon nouveau mot de passe</a></p>
+        <p class="form-footnote"><a href="/connexion">← Retour à la connexion</a></p>
+    </div>
+</section>
+<%- include('partials/pied') %>

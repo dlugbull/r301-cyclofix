@@ -1,0 +1,22 @@
+<%- include('partials/entete', {title}) %>
+<section class="form-layout form-layout-narrow">
+    <div class="form-aside">
+        <p class="eyebrow">Sécurité du compte</p>
+        <h1>Un nouveau départ.</h1>
+        <p>Choisissez un nouveau mot de passe que vous n’utilisez pas ailleurs.</p>
+        <div class="aside-note"><span aria-hidden="true">↗</span> Les autres sessions seront fermées. Vous resterez connecté·e ici.</div>
+    </div>
+    <div class="form-card">
+        <h2>Changer le mot de passe</h2>
+        <form data-form="changer-mot-de-passe">
+            <label>Mot de passe actuel<input name="currentPassword" type="password" autocomplete="current-password" required></label>
+            <label>Nouveau mot de passe<input name="newPassword" type="password" autocomplete="new-password" minlength="10" required aria-describedby="password-help"></label>
+            <p class="field-help" id="password-help">Au moins 10 caractères, dont un chiffre.</p>
+            <label>Confirmer le nouveau mot de passe<input name="confirmPassword" type="password" autocomplete="new-password" minlength="10" required></label>
+            <p class="form-message" role="alert" aria-live="polite"></p>
+            <button class="button button-primary button-full" type="submit">Mettre à jour le mot de passe</button>
+        </form>
+        <p class="form-footnote"><a href="/compte">← Retour à mon compte</a></p>
+    </div>
+</section>
+<%- include('partials/pied') %>

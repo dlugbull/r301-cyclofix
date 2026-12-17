@@ -1,0 +1,23 @@
+<%- include('partials/entete', {title}) %>
+<section class="form-layout form-layout-narrow">
+    <div class="form-aside">
+        <p class="eyebrow">Ravi de vous revoir</p>
+        <h1>Reprenons la route.</h1>
+        <p>Connectez-vous avec l’adresse email de votre compte Cyclo'Fix.</p>
+        <div class="aside-note"><span aria-hidden="true">↗</span> Votre session reste active pendant deux heures.</div>
+    </div>
+    <div class="form-card">
+        <h2>Se connecter</h2>
+        <p class="form-intro">Entrez vos identifiants pour accéder à votre compte.</p>
+        <p class="notice" data-query-message hidden></p>
+        <form data-form="connexion">
+            <label>Adresse email<input name="email" type="email" autocomplete="email" required></label>
+            <label>Mot de passe<input name="password" type="password" autocomplete="current-password" required></label>
+            <p class="form-message" role="alert" aria-live="polite"></p>
+            <button class="button button-primary button-full" type="submit">Se connecter <span aria-hidden="true">→</span></button>
+        </form>
+        <a class="forgot-link" href="/mot-de-passe-oublie">Mot de passe oublié ?</a>
+        <p class="form-footnote">Pas encore de compte ? <a href="/inscription">Créer un compte</a></p>
+    </div>
+</section>
+<%- include('partials/pied') %>

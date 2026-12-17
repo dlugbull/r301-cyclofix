@@ -1,0 +1,20 @@
+<%- include('partials/entete', {title}) %>
+<section class="account-heading">
+    <p class="eyebrow">Votre espace client</p>
+    <h1>Bonjour <span data-profile-first-name>!</span></h1>
+    <p class="lead">Voici les informations de votre compte Cyclo'Fix.</p>
+</section>
+<section class="account-card" data-profile>
+    <p class="form-message" role="status" aria-live="polite" data-profile-message>Chargement de votre compte…</p>
+    <dl class="profile-list" hidden>
+        <div><dt>Prénom</dt><dd data-profile-first-name-value></dd></div>
+        <div><dt>Nom</dt><dd data-profile-last-name></dd></div>
+        <div><dt>Adresse email</dt><dd data-profile-email></dd></div>
+        <div><dt>Compte créé le</dt><dd data-profile-created></dd></div>
+    </dl>
+    <div class="account-actions" data-profile-actions hidden>
+        <a class="button button-primary" href="/changer-mot-de-passe">Changer mon mot de passe <span aria-hidden="true">→</span></a>
+        <button class="button button-secondary" type="button" data-deconnexion>Se déconnecter</button>
+    </div>
+</section>
+<%- include('partials/pied') %>

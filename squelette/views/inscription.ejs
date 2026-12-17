@@ -1,0 +1,27 @@
+<%- include('partials/entete', {title}) %>
+<section class="form-layout">
+    <div class="form-aside">
+        <p class="eyebrow">Bienvenue chez Cyclo'Fix</p>
+        <h1>On fait connaissance ?</h1>
+        <p>Créez votre espace client pour retrouver facilement vos informations.</p>
+        <div class="aside-note"><span aria-hidden="true">✳</span> Un compte par adresse email.</div>
+    </div>
+    <div class="form-card">
+        <h2>Créer un compte</h2>
+        <p class="form-intro">Tous les champs sont obligatoires.</p>
+        <form data-form="inscription">
+            <div class="field-pair">
+                <label>Prénom<input name="prenom" autocomplete="given-name" required></label>
+                <label>Nom<input name="nom" autocomplete="family-name" required></label>
+            </div>
+            <label>Adresse email<input name="email" type="email" autocomplete="email" required></label>
+            <label>Mot de passe<input name="password" type="password" autocomplete="new-password" minlength="10" required aria-describedby="password-help"></label>
+            <p class="field-help" id="password-help">Au moins 10 caractères, dont un chiffre.</p>
+            <label>Confirmer le mot de passe<input name="confirmPassword" type="password" autocomplete="new-password" minlength="10" required></label>
+            <p class="form-message" role="alert" aria-live="polite"></p>
+            <button class="button button-primary button-full" type="submit">Créer mon compte <span aria-hidden="true">→</span></button>
+        </form>
+        <p class="form-footnote">Déjà inscrit·e ? <a href="/connexion">Se connecter</a></p>
+    </div>
+</section>
+<%- include('partials/pied') %>

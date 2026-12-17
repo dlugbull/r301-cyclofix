@@ -1,6 +1,15 @@
 const authService = require('../services/auth.service');
 const ErreurHttp = require('../utils/erreur-http')
 
+const COOKIE_SESSION = 'cyclofix_session';
+const OPTIONS_COOKIE_SESSION = {
+    httpOnly: true,
+    sameSite: 'strict',
+    secure: process.env.NODE_ENV === 'production',
+    maxAge: 2 * 60 * 60 * 1000,
+    path: '/'
+};
+
 function validerNouveauMotDePasse(nouveauMotDePasse, confirmationMotDePasse) {
     if (typeof nouveauMotDePasse !== 'string' || typeof confirmationMotDePasse !== 'string' ||
         !nouveauMotDePasse || !confirmationMotDePasse) {
@@ -30,7 +39,10 @@ function creerCompte(req, res, next) {
     }
 
     authService.creerCompte(password, nom.trim(), prenom.trim(), email.trim().toLowerCase())
-        .then((log) => res.status(201).json(log))
+        .then((log) => {
+            res.cookie(COOKIE_SESSION, log.token, OPTIONS_COOKIE_SESSION);
+            res.status(201).json(log);
+        })
         .catch(next);
 }
 
@@ -40,7 +52,10 @@ function connecter (req, res, next){
         throw new ErreurHttp(400, 'CHAMP_MANQUANT', 'Tous les champs sont requis');
     }
     authService.connecter(email.trim().toLowerCase(), password)
-        .then((log) => res.status(200).json(log))
+        .then((log) => {
+            res.cookie(COOKIE_SESSION, log.token, OPTIONS_COOKIE_SESSION);
+            res.status(200).json(log);
+        })
         .catch(next);
 }
 
@@ -55,7 +70,15 @@ function obtenirProfil(req, res, next) {
 // GET /api/auth/logout
 function deconnecter(req, res, next){
     authService.deconnecter(req.auth)
-        .then(() => res.status(200).json({message: 'Vous êtes déconnecté.'}))
+        .then(() => {
+            res.clearCookie(COOKIE_SESSION, {
+                httpOnly: true,
+                sameSite: 'strict',
+                secure: process.env.NODE_ENV === 'production',
+                path: '/'
+            });
+            res.status(200).json({message: 'Vous êtes déconnecté.'});
+        })
         .catch(next);
 }
 
@@ -112,7 +135,15 @@ function reinitialiserMotDePasse(req, res, next) {
     validerNouveauMotDePasse(newPassword, confirmPassword);
 
     authService.reinitialiserMotDePasse(email.trim().toLowerCase(), code, newPassword)
-        .then(() => res.status(200).json({message: 'Mot de passe changé, connectez-vous.'}))
+        .then(() => {
+            res.clearCookie(COOKIE_SESSION, {
+                httpOnly: true,
+                sameSite: 'strict',
+                secure: process.env.NODE_ENV === 'production',
+                path: '/'
+            });
+            res.status(200).json({message: 'Mot de passe changé, connectez-vous.'});
+        })
         .catch(next);
 }
 
