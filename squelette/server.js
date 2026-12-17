@@ -22,7 +22,17 @@ const swaggerSpec = swaggerJSDoc({
         info: {title: "Cyclo'Fix API", version: '1.0.0'},
         components: {
             securitySchemes: {
-                bearerAuth: {type: 'http', scheme: 'bearer'}
+                bearerAuth: {
+                    type: 'http',
+                    scheme: 'bearer',
+                    bearerFormat: 'JWT',
+                    description: 'Saisir le jeton de session client reçu à la création du compte ou à la connexion.'
+                },
+                comptoirAuth: {
+                    type: 'http',
+                    scheme: 'bearer',
+                    description: 'Saisir la clé comptoir configurée sur le serveur dans JETON_ADMIN.'
+                }
             }
         }
     },
@@ -32,8 +42,11 @@ const swaggerSpec = swaggerJSDoc({
 app.use(journal);
 app.use(cors({ origin: 'http://localhost:5173' }));
 app.use(express.json());
+app.use(express.urlencoded({extended: false}));
 
-app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec, {
+    swaggerOptions: {tryItOutEnabled: true}
+}));
 app.use('/api/auth', routesAuth);
 
 app.use(routeInconnue);
